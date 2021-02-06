@@ -10,7 +10,12 @@ public class Main {
 
     private static Scanner userInput = new Scanner(System.in);
     private static Auctioneer auctioneer;
-    private static Bidder b1, b2, b3, b4, b5, b6;
+    private static Bidder b1;
+    private static Bidder b2;
+    private static Bidder b3;
+    private static Bidder b4;
+    private static Bidder b5;
+    private static Bidder b6;
     private static ArrayList<Bidder> bidders;
 
     public static void main(String[] args) {

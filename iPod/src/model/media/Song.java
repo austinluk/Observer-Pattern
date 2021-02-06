@@ -10,7 +10,9 @@ public class Song extends AbstractMedia {
     }
 
     // getters
-    public double getLength() { return length; }
+    public double getLength() {
+        return length;
+    }
 
 
 }

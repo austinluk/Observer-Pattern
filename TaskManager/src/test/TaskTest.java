@@ -9,35 +9,35 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TaskTest {
 
-    private Task t;
+    private Task task;
 
     @BeforeEach
     public void setUp() {
-        t = new Task("Get a coffee", "08/16/2017", "JJ Bean");
+        task = new Task("Get a coffee", "08/16/2017", "JJ Bean");
     }
 
     @Test
     public void testGetters() {
-        assertEquals(t.getDate(), "08/16/2017");
-        assertEquals(t.getLocation(), "JJ Bean");
-        assertEquals(t.getDescription(), "Get a coffee on 08/16/2017 @JJ Bean");
+        assertEquals(task.getDate(), "08/16/2017");
+        assertEquals(task.getLocation(), "JJ Bean");
+        assertEquals(task.getDescription(), "Get a coffee on 08/16/2017 @JJ Bean");
     }
 
     @Test
     public void testSetters() {
-        assertEquals(t.getDate(), "08/16/2017");
-        t.setDate("09/16/2017");
-        assertEquals(t.getDate(), "09/16/2017");
-        assertEquals(t.getLocation(), "JJ Bean");
-        t.setLocation("Starbucks");
-        assertEquals(t.getLocation(), "Starbucks");
+        assertEquals(task.getDate(), "08/16/2017");
+        task.setDate("09/16/2017");
+        assertEquals(task.getDate(), "09/16/2017");
+        assertEquals(task.getLocation(), "JJ Bean");
+        task.setLocation("Starbucks");
+        assertEquals(task.getLocation(), "Starbucks");
     }
 
     @Test
     public void testcomplete() {
-        assertFalse(t.getStatus());
-        t.complete();
-        assertTrue(t.getStatus());
+        assertFalse(task.getStatus());
+        task.complete();
+        assertTrue(task.getStatus());
     }
 
 

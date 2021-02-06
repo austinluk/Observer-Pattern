@@ -24,12 +24,19 @@ public class Todo {
     }
 
     // getters
-    public List<Todo> getSubTodos() { return subTodos; }
-    public List<Task> getSubTasks() { return subTasks; }
-    public boolean getStatus() { return complete; }
+    public List<Todo> getSubTodos() {
+        return subTodos;
+    }
+
+    public List<Task> getSubTasks() {
+        return subTasks;
+    }
+
+    public boolean getStatus() {
+        return complete;
+    }
 
     /**
-     *
      * @param td the item we want to add to our subtodos
      * @return true if we are able to add the item with no duplicates, else false
      */
@@ -43,7 +50,6 @@ public class Todo {
     }
 
     /**
-     *
      * @param td the item we want to remove from our subtodos
      * @return true if we are able to remove the item from our subtodos, else false
      */
@@ -57,7 +63,6 @@ public class Todo {
     }
 
     /**
-     *
      * @param t the task we want to add to our subtasks
      * @return true if we are able to add the item to our subtasks, else false
      */
@@ -71,7 +76,6 @@ public class Todo {
     }
 
     /**
-     *
      * @param t the task we want to remove from our subtasks
      * @return true if we are able to add the item to our subtasks, else false
      */
@@ -85,8 +89,7 @@ public class Todo {
     }
 
     /**
-     *
-      * @return true if the this subtodos are complete
+     * @return true if the this subtodos are complete
      */
     public boolean todosComplete() {
         boolean areTodosComplete = true;
@@ -100,7 +103,6 @@ public class Todo {
     }
 
     /**
-     *
      * @return true if this subtasks are complete
      */
     public boolean subTaskComplete() {
@@ -115,18 +117,12 @@ public class Todo {
     }
 
     /**
-     *
      * @return true if THIS subtask is complete
      */
     public boolean isThisTodoComplete() {
         complete = subTodoComplete && subTaskComplete;
         return complete;
     }
-
-
-
-
-
 
 
 }

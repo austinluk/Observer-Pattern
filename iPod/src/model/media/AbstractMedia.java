@@ -13,9 +13,17 @@ public abstract class AbstractMedia {
     }
 
     // getters
-    public String getName() { return name; }
-    public String getCreator() { return creator; }
-    public String getGenre() { return genre; }
+    public String getName() {
+        return name;
+    }
+
+    public String getCreator() {
+        return creator;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
 
 
 }

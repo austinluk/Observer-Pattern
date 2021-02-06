@@ -15,13 +15,26 @@ public class Task {
     }
 
     // getters
-    public String getDate() { return date; }
-    public String getLocation() { return location; }
-    public boolean getStatus() { return status; }
+    public String getDate() {
+        return date;
+    }
 
     // setters
-    public void setDate(String date) { this.date = date; }
-    public void setLocation(String location) { this.location = location; }
+    public void setDate(String date) {
+        this.date = date;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public boolean getStatus() {
+        return status;
+    }
 
     public String getDescription() {
         return description + " on " + getDate() + " @" + getLocation();
