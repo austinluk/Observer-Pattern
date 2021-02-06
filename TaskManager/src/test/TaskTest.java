@@ -1,16 +1,17 @@
 package test;
 
 import model.Task;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
+
 
 public class TaskTest {
 
     private Task t;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         t = new Task("Get a coffee", "08/16/2017", "JJ Bean");
     }
