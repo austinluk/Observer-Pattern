@@ -1,6 +1,5 @@
 package model;
 
-import model.Task;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -18,19 +17,19 @@ public class TaskTest {
 
     @Test
     public void testGetters() {
-        assertEquals(task.getDate(), "08/16/2017");
-        assertEquals(task.getLocation(), "JJ Bean");
-        assertEquals(task.getDescription(), "Get a coffee on 08/16/2017 @JJ Bean");
+        assertEquals("08/16/2017", task.getDate());
+        assertEquals("JJ Bean", task.getLocation());
+        assertEquals("Get a coffee on 08/16/2017 @JJ Bean", task.getDescription());
     }
 
     @Test
     public void testSetters() {
-        assertEquals(task.getDate(), "08/16/2017");
+        assertEquals("08/16/2017", task.getDate());
         task.setDate("09/16/2017");
-        assertEquals(task.getDate(), "09/16/2017");
-        assertEquals(task.getLocation(), "JJ Bean");
+        assertEquals("09/16/2017", task.getDate());
+        assertEquals("JJ Bean", task.getLocation());
         task.setLocation("Starbucks");
-        assertEquals(task.getLocation(), "Starbucks");
+        assertEquals("Starbucks", task.getLocation());
     }
 
     @Test
