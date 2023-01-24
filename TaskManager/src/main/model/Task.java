@@ -44,6 +44,10 @@ public class Task {
         complete = true;
     }
 
+    public void display() {
+        display(" ");
+    }
+
     public void display(String indentSpace) {
         System.out.println(indentSpace + this.getDescription());
     }
