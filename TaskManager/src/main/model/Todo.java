@@ -9,21 +9,18 @@ public class Todo {
     private String description;
     private List<Todo> subTodos;
     private List<Task> subTasks;
-    private boolean complete;
-    private boolean subTodoComplete;
-    private boolean subTaskComplete;
-
 
     public Todo(String description) {
         this.description = description;
         subTodos = new LinkedList<>();
         subTasks = new LinkedList<>();
-        complete = false;
-        subTodoComplete = false;
-        subTaskComplete = false;
     }
 
     // getters
+    public String getDescription() {
+        return description;
+    }
+
     public List<Todo> getSubTodos() {
         return subTodos;
     }
@@ -32,13 +29,11 @@ public class Todo {
         return subTasks;
     }
 
-    public boolean getStatus() {
-        return complete;
-    }
-
     /**
-     * @param td the item we want to add to our subtodos
-     * @return true if we are able to add the item with no duplicates, else false
+     * Adds a to-do to this to-do, if it's not already added
+     *
+     * @param td the item we want to add to this to-do
+     * @return true if item is successfully added, else false
      */
     public boolean addTodo(Todo td) {
         if (!subTodos.contains(td)) {
@@ -50,8 +45,10 @@ public class Todo {
     }
 
     /**
-     * @param td the item we want to remove from our subtodos
-     * @return true if we are able to remove the item from our subtodos, else false
+     * Removes to-do from this to-do
+     *
+     * @param td the item we want to remove
+     * @return true if td was previously contained in this to-do, else false
      */
     public boolean removeTodo(Todo td) {
         if (subTodos.contains(td)) {
@@ -63,8 +60,10 @@ public class Todo {
     }
 
     /**
+     * Adds a task to this to-do, if it's not already added
+     *
      * @param t the task we want to add to our subtasks
-     * @return true if we are able to add the item to our subtasks, else false
+     * @return true if task is successfully added, else false
      */
     public boolean addTask(Task t) {
         if (!subTasks.contains(t)) {
@@ -76,8 +75,10 @@ public class Todo {
     }
 
     /**
-     * @param t the task we want to remove from our subtasks
-     * @return true if we are able to add the item to our subtasks, else false
+     * Removes task from this to-do
+     *
+     * @param t the task we want to remove
+     * @return true if t was previously contained in this to-do, else false
      */
     public boolean removeTask(Task t) {
         if (subTasks.contains(t)) {
@@ -88,41 +89,48 @@ public class Todo {
         }
     }
 
+    public boolean isComplete() {
+        return subTodosComplete() && subTasksComplete();
+    }
+
+    public void display() {
+        display(" ");
+    }
+
+    public void display(String indentSpace) {
+        System.out.println(indentSpace + getDescription());
+        for (Todo todo : subTodos) {
+            todo.display(indentSpace + indentSpace);
+        }
+
+        for (Task task : subTasks) {
+            task.display(indentSpace + indentSpace);
+        }
+    }
+
     /**
-     * @return true if the this subtodos are complete
+     * @return true if subtodos are complete
      */
-    public boolean todosComplete() {
-        boolean areTodosComplete = true;
+    private boolean subTodosComplete() {
+        boolean allTodosComplete = true;
         for (Todo td : subTodos) {
-            if (!td.getStatus()) {
-                areTodosComplete = false;
+            if (!td.isComplete()) {
+                allTodosComplete = false;
             }
         }
-        subTodoComplete = areTodosComplete;
-        return subTodoComplete;
+        return allTodosComplete;
     }
 
     /**
-     * @return true if this subtasks are complete
+     * @return true if subtasks are complete
      */
-    public boolean subTaskComplete() {
-        boolean aresubTasksComplete = true;
+    private boolean subTasksComplete() {
+        boolean allSubTasksComplete = true;
         for (Task t : subTasks) {
-            if (!t.getStatus()) {
-                aresubTasksComplete = false;
+            if (!t.isComplete()) {
+                allSubTasksComplete = false;
             }
         }
-        subTaskComplete = aresubTasksComplete;
-        return subTaskComplete;
+        return allSubTasksComplete;
     }
-
-    /**
-     * @return true if THIS subtask is complete
-     */
-    public boolean isThisTodoComplete() {
-        complete = subTodoComplete && subTaskComplete;
-        return complete;
-    }
-
-
 }
