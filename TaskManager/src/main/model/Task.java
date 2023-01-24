@@ -5,13 +5,13 @@ public class Task {
     private String description;
     private String date;
     private String location;
-    private boolean status;
+    private boolean complete;
 
     public Task(String description, String date, String location) {
         this.description = description;
         this.date = date;
         this.location = location;
-        status = false;
+        complete = false;
     }
 
     // getters
@@ -32,8 +32,8 @@ public class Task {
         this.location = location;
     }
 
-    public boolean getStatus() {
-        return status;
+    public boolean isComplete() {
+        return complete;
     }
 
     public String getDescription() {
@@ -41,14 +41,10 @@ public class Task {
     }
 
     public void complete() {
-        if (!status) {
-            status = true;
-        }
+        complete = true;
     }
 
     public void display(String indentSpace) {
         System.out.println(indentSpace + this.getDescription());
     }
-
-
 }
