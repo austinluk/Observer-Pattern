@@ -16,13 +16,6 @@ public class TaskTest {
     }
 
     @Test
-    public void testGetters() {
-        assertEquals("08/16/2017", task.getDate());
-        assertEquals("JJ Bean", task.getLocation());
-        assertEquals("Get a coffee on 08/16/2017 @JJ Bean", task.getDescription());
-    }
-
-    @Test
     public void testSetters() {
         assertEquals("08/16/2017", task.getDate());
         task.setDate("09/16/2017");
@@ -33,10 +26,10 @@ public class TaskTest {
     }
 
     @Test
-    public void testcomplete() {
-        assertFalse(task.getStatus());
+    public void testComplete() {
+        assertFalse(task.isComplete());
         task.complete();
-        assertTrue(task.getStatus());
+        assertTrue(task.isComplete());
     }
 
 
