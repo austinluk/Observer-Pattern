@@ -7,23 +7,23 @@ import model.media.Photo;
 import model.media.Song;
 
 public class Main {
-
-    private static IPod nano = new IPod("John");
-    private static Movie m1 = new Movie("Dunkirk (2017)", "Christopher Nolan", "Drama", 107);
-    private static Song s1 = new Song("Writing's on the Wall", "Sam Smith", "Ballad", 3.02);
-    private static Photo p1 = new Photo("Moonrise", "Ansel Adams", "Landscape", "Yosemite");
-
-    // TODO: add more examples of media files you might find on an iPod below
-
     public static void main(String[] args) {
+        IPod nano = new IPod("John");
+        Movie m1 = new Movie("Dunkirk (2017)", "Christopher Nolan", "Drama", 107);
+        Song s1 = new Song("Writing's on the Wall", "Sam Smith", "Ballad", 3.02);
+        Photo p1 = new Photo("Moonrise", "Ansel Adams", "Landscape", "Yosemite");
+        // TODO: add more examples of media files you might find on an iPod below
 
-        // TODO: add the static objects you've declared before this method to the iPod (nano)
+
+        // TODO: add the objects you've constructed above to the iPod (nano)
 
         System.out.println(nano.getName() + "'s iPod contains: ");
-        // TODO: Use the Iterator Design Pattern to make the following for-each loop run
+        // TODO: apply the Iterator Design Pattern so that the following for-each loop compiles
         for (AbstractMedia m : nano) {
             System.out.println(m.getName() + " by: " + m.getCreator());
         }
+
+        // TODO: run the application and verify that the for-each iterates over all AbstractMedia in nano
     }
 
 
