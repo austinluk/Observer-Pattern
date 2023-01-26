@@ -32,12 +32,12 @@ public class Task {
         this.location = location;
     }
 
-    public boolean isComplete() {
-        return complete;
-    }
-
     public String getDescription() {
         return description + " on " + getDate() + " @" + getLocation();
+    }
+
+    public boolean isComplete() {
+        return complete;
     }
 
     public void complete() {
