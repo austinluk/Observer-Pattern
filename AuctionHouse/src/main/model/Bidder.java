@@ -22,11 +22,9 @@ public class Bidder extends AbstractBidder {
     //          an Event.DECLINE event.
     @Override
     public void makeBid(int currentHighestBid) {
+        // TODO: complete the implementation of this method
         if (currentHighestBid < maxBid) {
             generateBid(currentHighestBid);
-            // TODO: notify observers, bid was made
-        } else {
-            // TODO: notify observers, declined to bid
         }
     }
 

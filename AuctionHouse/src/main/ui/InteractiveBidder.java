@@ -18,7 +18,7 @@ public class InteractiveBidder extends AbstractBidder {
     @Override
     public void makeBid(int currentHighestBid) {
         generateBid(currentHighestBid);
-        // TODO: notify observers bid was made
+        // TODO: complete the implementation of this method
     }
 
     // MODIFIES: this
