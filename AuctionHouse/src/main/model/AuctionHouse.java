@@ -23,6 +23,7 @@ public class AuctionHouse {
     // EFFECTS: adds bidder to this auction house
     public void addBidder(AbstractBidder bidder) {
         bidders.add(bidder);
+        bidder.addObserver(auctioneer);
     }
 
     // MODIFIES: this

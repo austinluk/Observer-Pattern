@@ -1,6 +1,6 @@
 package model;
 
-public abstract class AbstractBidder {
+public abstract class AbstractBidder extends Subject {
     public enum Event {
         BID, DECLINE
     }

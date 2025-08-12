@@ -1,8 +1,7 @@
 package ui;
 
-import model.AbstractBidder;
-
 import java.util.Scanner;
+import model.AbstractBidder;
 
 public class InteractiveBidder extends AbstractBidder {
     private Scanner userInput;
@@ -18,7 +17,7 @@ public class InteractiveBidder extends AbstractBidder {
     @Override
     public void makeBid(int currentHighestBid) {
         generateBid(currentHighestBid);
-        // TODO: complete the implementation of this method
+        notifyObservers(Event.BID);
     }
 
     // MODIFIES: this

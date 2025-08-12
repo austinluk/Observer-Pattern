@@ -1,6 +1,6 @@
 package model;
 
-public class Auctioneer {
+public class Auctioneer implements Observer{
 
     private String name;
 
@@ -46,6 +46,14 @@ public class Auctioneer {
         if (bid > highestBidSoFar) {
             highestBidSoFar = bid;
             highestBidderSoFar = bidder;
+        }
+    }
+
+    @Override
+    public void update(Subject subject, Object object) {
+        AbstractBidder.Event event = (AbstractBidder.Event) object;
+        if (event.equals(AbstractBidder.Event.BID)) {
+            acceptBid((AbstractBidder) subject);
         }
     }
 }

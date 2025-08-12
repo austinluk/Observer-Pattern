@@ -25,6 +25,9 @@ public class Bidder extends AbstractBidder {
         // TODO: complete the implementation of this method
         if (currentHighestBid < maxBid) {
             generateBid(currentHighestBid);
+            notifyObservers(Event.BID);
+        } else {
+            notifyObservers(Event.DECLINE);
         }
     }
 

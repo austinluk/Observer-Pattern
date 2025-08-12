@@ -1,10 +1,9 @@
 package ui;
 
+import java.util.Scanner;
 import model.*;
 
-import java.util.Scanner;
-
-public class AuctionHouseUI {
+public class AuctionHouseUI implements Observer {
     private Scanner userInput;
     private AuctionHouse auctionHouse;
 
@@ -81,5 +80,20 @@ public class AuctionHouseUI {
         System.out.println();
         System.out.print("The item has been sold to " + auctionHouse.getHighestBidder().getName());
         System.out.println(" at a price of $" + auctionHouse.getHighestBid());
+    }
+
+    @Override
+    public void update(Subject subject, Object object) {
+        AbstractBidder bidder = (AbstractBidder) subject;
+        AbstractBidder.Event event = (AbstractBidder.Event) object;
+
+        switch (event) {
+            case BID:
+                System.out.println(bidder.getName() + " has placed a bid.");
+                break;
+            case DECLINE:
+                System.out.println(bidder.getName() + " has declined a bid.");
+                break;
+        }
     }
 }
